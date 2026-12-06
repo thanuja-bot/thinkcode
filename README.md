@@ -73,3 +73,8 @@ uv run pytest tests/test_sandbox.py  # Requires running Docker daemon
 - [Assets & Licenses](docs/ASSETS.md)
 - [4-Minute Demo Script](docs/DEMO_SCRIPT.md)
 - [Build Progress Log](docs/PROGRESS.md)
+- ## 🎥 ThinkCode Project Demo
+
+**Watch our 5-minute project demonstration:**
+
+[▶ Click here to watch ThinkCode Demo](https://drive.google.com/file/d/1_b-AZYGdqnF7wldiondQFHgY9VgzxOza/view?usp=drivesdk)
