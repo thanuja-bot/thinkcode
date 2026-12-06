@@ -1,0 +1,17 @@
+erDiagram
+    users ||--o{ user_sessions : holds
+    users ||--o{ classes : instructs
+    users ||--o{ class_enrollments : joins
+    classes ||--o{ class_enrollments : contains
+    users ||--o{ tutor_sessions : starts
+    classes ||--o{ tutor_sessions : scopes
+    exercises ||--o{ tutor_sessions : seeds
+    tutor_sessions ||--o{ diagnoses : produces
+    tutor_sessions ||--o{ dialogue_turns : records
+    tutor_sessions ||--o{ attempts : evaluates
+    users ||--o{ learning_records : tracks
+    exercises ||--o{ learning_records : recommends
+    users ||--o{ bug_cards : earns
+    tutor_sessions ||--o{ bug_cards : proves
+    users ||--o{ agent_trace : triggers
+    tutor_sessions ||--o{ agent_trace : logs

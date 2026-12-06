@@ -1,0 +1,39 @@
+{
+  "id": "world-travel",
+  "name": "World Travel",
+  "tier": "A",
+  "art_status": "placeholder",
+  "tagline": "Rail platforms, passport stamps, and scenic routes",
+  "hero_shape": "train",
+  "colors": {
+    "bg": "#0b192c",
+    "surface": "#182b49",
+    "accent": "#2dd4bf",
+    "accent_secondary": "#fbbf24",
+    "text": "#f8fafc"
+  },
+  "country_skins": [
+    "India",
+    "Japan",
+    "Italy",
+    "Brazil",
+    "Egypt"
+  ],
+  "analogy_map": {
+    "indexing": "numbered train platform gates (indexing)",
+    "loop": "stops along an express rail route (loop)",
+    "variable": "a luggage tag holding one travel item (variable)",
+    "scope": "local station rules vs. international customs (scope)",
+    "condition": "a border checkpoint signal (condition)",
+    "function": "a repeatable itinerary booking step (function)",
+    "list": "a sequence of boarding gates in order (list)",
+    "string": "letters printed on a boarding pass (string)"
+  },
+  "concept_skins": {
+    "index": "Platform Gates",
+    "loop": "Route Stops",
+    "variable": "Luggage Tag",
+    "scope": "Customs Zone",
+    "condition": "Signal Gate"
+  }
+}

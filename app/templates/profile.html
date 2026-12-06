@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Learning Profile — ThinkCode{% endblock %}
+{% block nav_right %}
+  <form method="post" action="/logout" style="margin:0;">
+    <button class="btn btn-secondary btn-sm" type="submit">Sign Out</button>
+  </form>
+{% endblock %}
+{% block content %}
+  <h1>Learning Profile &amp; Misconception Map</h1>
+  <p>Metrics reflect observed sandbox attempts and hint requests only.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <strong>Total Attempts</strong>
+      <p style="font-size:1.35rem; margin:0.3rem 0;">{{ total_attempts }}</p>
+    </div>
+    <div class="card">
+      <strong>Total Hints Used</strong>
+      <p style="font-size:1.35rem; margin:0.3rem 0;">{{ total_hints }}</p>
+    </div>
+    <div class="card">
+      <strong>Hints / Attempt Ratio</strong>
+      <p style="font-size:1.35rem; margin:0.3rem 0;">{{ hint_dependency }}</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1rem;">
+    <section class="card">
+      <h2>Misconception Map</h2>
+      {% if records %}
+        <ul>
+          {% for r in records %}
+            <li>
+              <strong>{{ r.concept }}</strong> — pattern: <code>{{ r.mistake_pattern }}</code>
+              (Attempts: {{ r.attempts_count }}, Hints: {{ r.hints_used }}, Solved: {{ r.solved_count }})
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No debugging records yet. Complete a session to build your misconception map.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Earned Bug Cards ({{ bug_cards|length }})</h2>
+      {% if bug_cards %}
+        <ul>
+          {% for c in bug_cards %}
+            <li>
+              <strong>{{ c.title }}</strong> ({{ c.concept }}) — {{ c.evidence_summary }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No Bug Cards yet — solve a bug in the sandbox with 3 or fewer hints to earn one.</p>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

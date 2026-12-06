@@ -1,0 +1,32 @@
+{
+  "id": "music-studio",
+  "name": "Music Studio",
+  "tier": "B",
+  "art_status": "placeholder",
+  "tagline": "Mixer channels, beat loops, and synth patches",
+  "hero_shape": "synth",
+  "colors": {
+    "bg": "#190f24",
+    "surface": "#2b193d",
+    "accent": "#e879f9",
+    "accent_secondary": "#38bdf8",
+    "text": "#fdf4ff"
+  },
+  "analogy_map": {
+    "indexing": "numbered mixer console channels (indexing)",
+    "loop": "bars repeating in a drum machine measure (loop)",
+    "variable": "a labeled fader knob holding a volume level (variable)",
+    "scope": "effects inside one isolation booth vs. master mix (scope)",
+    "condition": "a noise-gate threshold switch (condition)",
+    "function": "a reusable synth patch preset (function)",
+    "list": "a sequence of beat pads on a drum grid (list)",
+    "string": "lyric syllables in a chorus line (string)"
+  },
+  "concept_skins": {
+    "index": "Mixer Channels",
+    "loop": "Measure Bars",
+    "variable": "Fader Knob",
+    "scope": "Sound Booth",
+    "condition": "Noise Gate"
+  }
+}

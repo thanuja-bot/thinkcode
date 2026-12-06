@@ -1,0 +1,32 @@
+{
+  "id": "tech-company",
+  "name": "Tech Company",
+  "tier": "B",
+  "art_status": "placeholder",
+  "tagline": "Deploy pipelines, sprint boards, and server racks",
+  "hero_shape": "laptop",
+  "colors": {
+    "bg": "#0c1424",
+    "surface": "#17253d",
+    "accent": "#60a5fa",
+    "accent_secondary": "#34d399",
+    "text": "#f8fafc"
+  },
+  "analogy_map": {
+    "indexing": "numbered server rack bays (indexing)",
+    "loop": "automated CI build checks running over commits (loop)",
+    "variable": "an environment config slot (variable)",
+    "scope": "a microservice's private memory vs. shared config (scope)",
+    "condition": "a feature-flag gate before rollout (condition)",
+    "function": "a reusable API helper endpoint (function)",
+    "list": "an ordered sprint backlog queue (list)",
+    "string": "characters in a JSON log line (string)"
+  },
+  "concept_skins": {
+    "index": "Server Rack Bays",
+    "loop": "CI Pipeline Runs",
+    "variable": "Config Slot",
+    "scope": "Service Boundary",
+    "condition": "Feature Flag"
+  }
+}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Settings &amp; Privacy — ThinkCode{% endblock %}
+{% block nav_right %}
+  <form method="post" action="/logout" style="margin:0;">
+    <button class="btn btn-secondary btn-sm" type="submit">Sign Out</button>
+  </form>
+{% endblock %}
+{% block content %}
+  <h1>Settings &amp; Privacy</h1>
+
+  {% if saved %}
+    <div class="alert-success" role="status">Preferences saved.</div>
+  {% endif %}
+
+  <form method="post" action="/settings" class="card">
+    <div class="grid-2">
+      <div class="field">
+        <label for="set-theme">Default Theme</label>
+        <select id="set-theme" name="preferred_theme">
+          {% for t in themes %}
+            <option value="{{ t.id }}" {% if user.preferred_theme == t.id %}selected{% endif %}>{{ t.name }}{% if t.art_status == 'placeholder' %} · placeholder art{% elif t.art_status == 'partial' %} · partial art{% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="set-style">Default Hint Style</label>
+        <select id="set-style" name="preferred_hint_style">
+          <option value="socratic" {% if user.preferred_hint_style == 'socratic' %}selected{% endif %}>Socratic Questions</option>
+          <option value="trace_table" {% if user.preferred_hint_style == 'trace_table' %}selected{% endif %}>Trace Table</option>
+          <option value="analogy" {% if user.preferred_hint_style == 'analogy' %}selected{% endif %}>Analogy First</option>
+          <option value="minimal" {% if user.preferred_hint_style == 'minimal' %}selected{% endif %}>Minimal Nudge</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label style="display:flex; align-items:center; gap:0.5rem;">
+        <input type="checkbox" name="focus_mode" value="on" style="width:auto;" {% if user.focus_mode %}checked{% endif %} />
+        Enable Focus Mode (plain progress bar, hides scene character)
+      </label>
+    </div>
+
+    <div class="field">
+      <label style="display:flex; align-items:center; gap:0.5rem;">
+        <input type="checkbox" name="consent_code_share" value="on" style="width:auto;" {% if user.consent_code_share %}checked{% endif %} />
+        Consent to let my class instructor inspect my submitted code snippets
+      </label>
+    </div>
+
+    <button class="btn" type="submit">Save Settings</button>
+  </form>
+
+  <section class="card" style="margin-top:1rem;">
+    <h2>Data Retention &amp; Deletion</h2>
+    <p>ThinkCode retains session traces for <strong>{{ retention_days }} days</strong>. You can erase your personal account details and revoke active sessions immediately below.</p>
+    <form method="post" action="/settings/delete-data" onsubmit="return confirm('Delete your personal data and sign out?');">
+      <button class="btn btn-secondary" type="submit">Delete My Data</button>
+    </form>
+  </section>
+{% endblock %}

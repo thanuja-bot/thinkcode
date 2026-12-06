@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ThinkCode{% endblock %}
+{% block nav_right %}
+  <form method="post" action="/logout" style="margin: 0;">
+    <span style="margin-right: 0.5rem;">
+      {{ user.display_name }} <span class="badge">{{ user.role }}</span>
+      {% if user.is_sample_data %}<span class="badge badge-sample">Sample Data</span>{% endif %}
+    </span>
+    <button class="btn btn-secondary btn-sm" type="submit">Sign Out</button>
+  </form>
+{% endblock %}
+{% block content %}
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+    <div>
+      <h1>Welcome, {{ user.display_name }}</h1>
+      <p>Level: <strong>{{ user.level }}</strong> &middot; Theme: <strong>{{ user.preferred_theme }}</strong> &middot; Hint Style: <strong>{{ user.preferred_hint_style }}</strong></p>
+    </div>
+    <a class="btn" href="/setup">Start New Debugging Session</a>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Recent Sessions</h2>
+      {% if recent_sessions %}
+        <ul>
+          {% for s in recent_sessions %}
+            <li>
+              <a href="/sessions/{{ s.id }}">{{ s.language|upper }} ({{ s.level }}) — {{ s.theme_id }}</a>
+              <span class="badge">{{ s.status }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No sessions yet. <a href="/setup">Start your first Socratic debugging session</a>.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Sample Practice Bugs ({{ exercises|length }})</h2>
+      {% if exercises %}
+        <ul>
+          {% for ex in exercises %}
+            <li>
+              <strong>{{ ex.title }}</strong> ({{ ex.concept }} &middot; {{ ex.difficulty }})
+              {% if ex.is_sample_data %}<span class="badge badge-sample">Sample Data</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No exercises seeded yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="card" style="margin-top: 1rem;">
+    <h2>Launch Theme Packs ({{ themes|length }})</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+      {% for t in themes %}
+        <span class="badge">{{ t.name }} (Tier {{ t.tier }}){% if t.art_status == 'placeholder' %} · placeholder art{% elif t.art_status == 'partial' %} · partial art{% endif %}</span>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

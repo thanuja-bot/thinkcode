@@ -1,0 +1,32 @@
+{
+  "id": "film-set",
+  "name": "Film Set",
+  "tier": "A",
+  "art_status": "placeholder",
+  "tagline": "Clapperboards, camera reels, and studio cues",
+  "hero_shape": "camera",
+  "colors": {
+    "bg": "#18181b",
+    "surface": "#27272a",
+    "accent": "#fb7185",
+    "accent_secondary": "#facc15",
+    "text": "#fafafa"
+  },
+  "analogy_map": {
+    "indexing": "numbered storyboard frames (indexing)",
+    "loop": "camera takes repeated until the scene wraps (loop)",
+    "variable": "a clapperboard slate holding the current scene number (variable)",
+    "scope": "props inside Soundstage A vs. the studio lot (scope)",
+    "condition": "the director calling Action or Cut (condition)",
+    "function": "a reusable lighting rig preset (function)",
+    "list": "a strip of numbered film frames (list)",
+    "string": "lines printed on an actor's cue card (string)"
+  },
+  "concept_skins": {
+    "index": "Storyboard Frames",
+    "loop": "Camera Takes",
+    "variable": "Clapper Slate",
+    "scope": "Soundstage",
+    "condition": "Cue Light"
+  }
+}

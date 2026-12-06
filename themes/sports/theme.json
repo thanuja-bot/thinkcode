@@ -1,0 +1,32 @@
+{
+  "id": "sports",
+  "name": "Sports Arena",
+  "tier": "B",
+  "art_status": "placeholder",
+  "tagline": "Track lanes, scoreboard drills, and generic stadium play",
+  "hero_shape": "ball",
+  "colors": {
+    "bg": "#0d1b16",
+    "surface": "#162d24",
+    "accent": "#4ade80",
+    "accent_secondary": "#fbbf24",
+    "text": "#f0fdf4"
+  },
+  "analogy_map": {
+    "indexing": "numbered track lanes starting from lane 0 (indexing)",
+    "loop": "drills repeated for each lap around the field (loop)",
+    "variable": "a scoreboard tile tracking current points (variable)",
+    "scope": "on-field huddle calls vs. stadium scoreboard rules (scope)",
+    "condition": "a referee whistle check for in-bounds play (condition)",
+    "function": "a practiced set-play drill (function)",
+    "list": "a lineup of numbered jersey slots (list)",
+    "string": "letters stitched across a banner (string)"
+  },
+  "concept_skins": {
+    "index": "Track Lanes",
+    "loop": "Stadium Laps",
+    "variable": "Scoreboard Tile",
+    "scope": "Field Zone",
+    "condition": "Whistle Check"
+  }
+}

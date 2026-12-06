@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}New Debugging Session — ThinkCode{% endblock %}
+{% block nav_right %}
+  <form method="post" action="/logout" style="margin:0;">
+    <button class="btn btn-secondary btn-sm" type="submit">Sign Out</button>
+  </form>
+{% endblock %}
+{% block content %}
+  <h1>Start a Debugging Session</h1>
+  <p>Choose your skill level, analogy theme, and hint style independently. Paste your code and error text separately.</p>
+
+  {% if error %}
+    <div class="alert-error" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="/sessions" class="card">
+    <div class="grid-3">
+      <div class="field">
+        <label for="setup-language">Language</label>
+        <select id="setup-language" name="language">
+          <option value="python" selected>Python 3.12</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="setup-level">Skill Level</label>
+        <select id="setup-level" name="level">
+          <option value="beginner" {% if user.level == 'beginner' %}selected{% endif %}>Beginner</option>
+          <option value="intermediate" {% if user.level == 'intermediate' %}selected{% endif %}>Intermediate</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="setup-hint-style">Hint Style</label>
+        <select id="setup-hint-style" name="hint_style">
+          <option value="socratic" {% if user.preferred_hint_style == 'socratic' %}selected{% endif %}>Socratic Questions</option>
+          <option value="trace_table" {% if user.preferred_hint_style == 'trace_table' %}selected{% endif %}>Trace Table</option>
+          <option value="analogy" {% if user.preferred_hint_style == 'analogy' %}selected{% endif %}>Analogy First</option>
+          <option value="minimal" {% if user.preferred_hint_style == 'minimal' %}selected{% endif %}>Minimal Nudge</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="setup-theme">Theme Pack (10 Launch Themes)</label>
+        <select id="setup-theme" name="theme_id">
+          {% for t in themes %}
+            <option value="{{ t.id }}" {% if user.preferred_theme == t.id %}selected{% endif %}>
+              {{ t.name }} (Tier {{ t.tier }}){% if t.art_status == 'placeholder' %} · placeholder art{% elif t.art_status == 'partial' %} · partial art{% endif %}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="setup-custom-topic">Or Custom Topic (Optional)</label>
+        <input id="setup-custom-topic" name="custom_topic" type="text" placeholder="e.g. cricket, astronomy, cooking" maxlength="60" />
+      </div>
+      <div class="field">
+        <label for="setup-bg">Scene Background</label>
+        <select id="setup-bg" name="background_mode">
+          <option value="themed" selected>Themed Parallax Scene</option>
+          <option value="plain">Plain Background (Focus Mode)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="setup-exercise">Sample Exercise Preset (Optional)</label>
+        <select id="setup-exercise" name="exercise_id" onchange="loadPreset(this)">
+          <option value="">-- Custom bug (paste your own) --</option>
+          {% for ex in exercises %}
+            <option
+              value="{{ ex.id }}"
+              data-code="{{ ex.buggy_code | e }}"
+              data-error="{{ ex.expected_error | e }}"
+              data-prompt="{{ ex.prompt | e }}"
+            >
+              {{ ex.title }} [Sample Data]
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="setup-class-code">Class Join Code (Optional)</label>
+        <input id="setup-class-code" name="class_code" type="text" placeholder="e.g. GENESIS-PY101" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="setup-context">Problem Context (What should the code do?)</label>
+      <input id="setup-context" name="problem_context" type="text" placeholder="e.g. Print elements cleanly without crashing" />
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="setup-code">Python Code <span class="badge">User Data</span></label>
+        <textarea id="setup-code" name="code_snapshot" class="code-font" rows="8" required>numbers = [10, 20, 30, 40]
+for i in range(len(numbers)):
+    print(numbers[i+1])</textarea>
+      </div>
+      <div class="field">
+        <label for="setup-error">Error / Observed Output Box <span class="badge">User Data</span></label>
+        <textarea id="setup-error" name="error_text" class="code-font" rows="8" placeholder="Paste traceback or wrong output here...">IndexError: list index out of range (line 3)</textarea>
+      </div>
+    </div>
+
+    <button class="btn" type="submit">Diagnose &amp; Start Session</button>
+  </form>
+{% endblock %}
+{% block scripts_extra %}
+<script>
+  function loadPreset(sel) {
+    var opt = sel.options[sel.selectedIndex];
+    if (!opt || !opt.value) return;
+    document.getElementById("setup-code").value = opt.getAttribute("data-code") || "";
+    document.getElementById("setup-error").value = opt.getAttribute("data-error") || "";
+    document.getElementById("setup-context").value = opt.getAttribute("data-prompt") || "";
+  }
+</script>
+{% endblock %}

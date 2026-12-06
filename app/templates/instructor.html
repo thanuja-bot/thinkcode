@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Instructor Dashboard — ThinkCode{% endblock %}
+{% block nav_right %}
+  <form method="post" action="/logout" style="margin:0;">
+    <button class="btn btn-secondary btn-sm" type="submit">Sign Out</button>
+  </form>
+{% endblock %}
+{% block content %}
+  <h1>Instructor Dashboard</h1>
+  <p>Class misconception patterns and learner support signals. Student code remains hidden unless the learner opted in.</p>
+
+  <section class="card" style="margin-bottom:1rem;">
+    <h2>Classes &amp; Strict No-Answer Mode</h2>
+    {% if classes %}
+      {% for cls in classes %}
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border);">
+          <div>
+            <strong>{{ cls.name }}</strong>
+            <span class="badge">Join Code: {{ cls.join_code }}</span>
+            {% if cls.is_sample_data %}<span class="badge badge-sample">Sample Data</span>{% endif %}
+            <span class="badge {% if cls.strict_mode %}badge-ok{% else %}badge-blocked{% endif %}">
+              Strict Mode: {{ "ON" if cls.strict_mode else "OFF" }}
+            </span>
+          </div>
+          <form method="post" action="/instructor/classes/{{ cls.id }}/strict-mode" style="margin:0;">
+            <input type="hidden" name="strict_mode" value="{{ 'false' if cls.strict_mode else 'true' }}" />
+            <button type="submit" class="btn btn-secondary btn-sm">
+              {{ "Turn Strict Mode OFF" if cls.strict_mode else "Turn Strict Mode ON" }}
+            </button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No classes assigned yet.</p>
+    {% endif %}
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Class Misconceptions</h2>
+      {% if misconception_counts %}
+        <ul>
+          {% for concept, cnt in misconception_counts.items() %}
+            <li><strong>{{ concept }}</strong>: {{ cnt }} learner(s)</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No misconception patterns recorded yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Learners &amp; Check-In Signals</h2>
+      {% if learners_summary %}
+        <ul>
+          {% for item in learners_summary %}
+            <li>
+              <strong>{{ item.display_name }}</strong>
+              {% if item.is_sample_data %}<span class="badge badge-sample">Sample Data</span>{% endif %}
+              — Hints: {{ item.hints_used }}, Solved: {{ item.solved_count }}
+              {% if item.needs_check_in %}<span class="badge badge-blocked">Check In</span>{% endif %}
+              {% if item.consented and item.consented_snippet %}
+                <pre style="font-size:0.75rem; background:var(--bg); padding:0.4rem;">{{ item.consented_snippet }}</pre>
+              {% else %}
+                <span class="badge">Code private (no consent)</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No enrolled learners yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:1rem;">
+    <h2>Flagged Hints for Review ({{ flagged_turns|length }})</h2>
+    {% if flagged_turns %}
+      <ul>
+        {% for ft in flagged_turns %}
+          <li>Level {{ ft.hint_level }} ({{ ft.hint_angle }}): {{ ft.content[:140] }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No flagged hints right now.</p>
+    {% endif %}
+  </section>
+{% endblock %}

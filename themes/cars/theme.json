@@ -1,0 +1,32 @@
+{
+  "id": "cars",
+  "name": "Cars & Garage",
+  "tier": "A",
+  "art_status": "final",
+  "tagline": "Test track laps, pit-lane spots, and dashboard gauges",
+  "hero_shape": "car",
+  "colors": {
+    "bg": "#0f172a",
+    "surface": "#1e293b",
+    "accent": "#38bdf8",
+    "accent_secondary": "#f59e0b",
+    "text": "#f8fafc"
+  },
+  "analogy_map": {
+    "indexing": "numbered garage parking spots (indexing)",
+    "loop": "racing laps around the test track (loop)",
+    "variable": "a labeled dashboard fuel gauge (variable)",
+    "scope": "inside the engine bay vs. the whole pit lane (scope)",
+    "condition": "a pit-lane traffic light gate (condition)",
+    "function": "a reusable pit-stop service routine (function)",
+    "list": "a row of numbered pit stalls (list)",
+    "string": "characters stamped onto a license plate (string)"
+  },
+  "concept_skins": {
+    "index": "Parking Spots",
+    "loop": "Track Laps",
+    "variable": "Dashboard Gauge",
+    "scope": "Garage Bay",
+    "condition": "Traffic Light"
+  }
+}

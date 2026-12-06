@@ -1,0 +1,1 @@
+"""ThinkCode FastAPI application package."""

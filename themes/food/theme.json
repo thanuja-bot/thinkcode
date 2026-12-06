@@ -1,0 +1,32 @@
+{
+  "id": "food",
+  "name": "Food & Kitchen",
+  "tier": "B",
+  "art_status": "placeholder",
+  "tagline": "Prep shelves, recipe steps, and timer checks",
+  "hero_shape": "pan",
+  "colors": {
+    "bg": "#1c140f",
+    "surface": "#2f2119",
+    "accent": "#fb923c",
+    "accent_secondary": "#facc15",
+    "text": "#fff7ed"
+  },
+  "analogy_map": {
+    "indexing": "numbered spice jars on a rack (indexing)",
+    "loop": "repeating prep steps for every plate on the counter (loop)",
+    "variable": "a labeled mixing bowl holding one ingredient (variable)",
+    "scope": "ingredients at one chef's station vs. the main pantry (scope)",
+    "condition": "a thermometer check before pulling from the oven (condition)",
+    "function": "a reusable sauce-making recipe card (function)",
+    "list": "a row of numbered prep bowls (list)",
+    "string": "letters written on an order ticket (string)"
+  },
+  "concept_skins": {
+    "index": "Spice Rack",
+    "loop": "Prep Rounds",
+    "variable": "Mixing Bowl",
+    "scope": "Chef Station",
+    "condition": "Oven Check"
+  }
+}

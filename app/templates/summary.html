@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Session Summary — ThinkCode{% endblock %}
+{% block nav_right %}
+  <form method="post" action="/logout" style="margin:0;">
+    <button class="btn btn-secondary btn-sm" type="submit">Sign Out</button>
+  </form>
+{% endblock %}
+{% block content %}
+  <h1>Session Summary</h1>
+  <p>Evidence-only summary from this session — no mastery claims without verified sandbox runs.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <strong>Status</strong>
+      <p style="font-size:1.3rem; margin:0.3rem 0;">{{ session.status|upper }}</p>
+      <span class="badge">Concept: {{ concept }}</span>
+    </div>
+    <div class="card">
+      <strong>Attempts Run</strong>
+      <p style="font-size:1.3rem; margin:0.3rem 0;">{{ attempts_count }}</p>
+      {% if attempts_count %}<span class="badge">Sandbox runs recorded</span>{% else %}<span class="badge">No runs yet</span>{% endif %}
+    </div>
+    <div class="card">
+      <strong>Hints Used</strong>
+      <p style="font-size:1.3rem; margin:0.3rem 0;">{{ hints_used }}</p>
+      <span class="badge">Level: {{ session.level }}</span>
+    </div>
+  </div>
+
+  {% if bug_card %}
+    <section class="card alert-success" style="margin-top: 1rem;">
+      <h2>Bug Card Earned: {{ bug_card.title }}</h2>
+      <p>{{ bug_card.evidence_summary }}</p>
+    </section>
+  {% endif %}
+
+  <section class="card" style="margin-top: 1rem;">
+    <h2>What Happened</h2>
+    {% if diagnosis %}
+      <p><strong>Identified Issue:</strong> {{ diagnosis.issue_category }} (Line {{ diagnosis.suspected_line or '?' }}) — {{ diagnosis.explanation }}</p>
+    {% endif %}
+    <p>You completed {{ attempts_count }} sandbox check(s) using {{ hints_used }} Socratic hint(s).</p>
+  </section>
+
+  {% if session.status != 'solved' %}
+    <section class="card" style="margin-top: 1rem;">
+      <h2>Follow-Up Exercise</h2>
+      <p>A practice exercise is recommended once your revised code passes the sandbox checks.</p>
+    </section>
+  {% elif follow_up %}
+    <section class="card" style="margin-top: 1rem;">
+      <h2>Recommended Follow-Up Exercise <span class="badge badge-sample">Sample Data</span></h2>
+      <p><strong>{{ follow_up.title }}</strong> ({{ follow_up.concept }} &middot; {{ follow_up.difficulty }})</p>
+      <p>{{ follow_up.prompt }}</p>
+      <a class="btn" href="/setup">Try Follow-Up Exercise</a>
+    </section>
+  {% endif %}
+
+  <div style="margin-top: 1rem; display:flex; gap:0.75rem;">
+    <a class="btn btn-secondary" href="/sessions/{{ session.id }}">Back to Session</a>
+    <a class="btn btn-secondary" href="/profile">View Learning Profile</a>
+  </div>
+{% endblock %}

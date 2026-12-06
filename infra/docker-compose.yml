@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-thinkcode}
+      POSTGRES_USER: ${POSTGRES_USER:-thinkcode}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-thinkcode_dev_pass}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - db_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-thinkcode} -d ${POSTGRES_DB:-thinkcode}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  sandbox-image:
+    build:
+      context: ..
+      dockerfile: runner/sandbox_image/Dockerfile
+    image: ${SANDBOX_IMAGE:-thinkcode-sandbox:latest}
+    command: ["python", "-c", "print('thinkcode-sandbox image ready')"]
+    restart: "no"
+
+  runner:
+    build:
+      context: ..
+      dockerfile: runner/Dockerfile
+    environment:
+      RUNNER_INTERNAL_TOKEN: ${RUNNER_INTERNAL_TOKEN:-change-me-runner-internal-token}
+      SANDBOX_IMAGE: ${SANDBOX_IMAGE:-thinkcode-sandbox:latest}
+      SANDBOX_MEMORY_LIMIT: ${SANDBOX_MEMORY_LIMIT:-128m}
+      SANDBOX_RUNTIME: ${SANDBOX_RUNTIME:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - runner_internal
+    depends_on:
+      sandbox-image:
+        condition: service_completed_successfully
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-thinkcode}:${POSTGRES_PASSWORD:-thinkcode_dev_pass}@postgres:5432/${POSTGRES_DB:-thinkcode}
+      RUNNER_URL: http://runner:8001
+      RUNNER_INTERNAL_TOKEN: ${RUNNER_INTERNAL_TOKEN:-change-me-runner-internal-token}
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-change-me-in-production-32-chars-minimum}
+      LLM_PROVIDER: ${LLM_PROVIDER:-demo}
+      DEMO_MODE: ${DEMO_MODE:-true}
+    ports:
+      - "8000:8000"
+    networks:
+      - frontend
+      - db_internal
+      - runner_internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+      runner:
+        condition: service_started
+
+volumes:
+  pg_data:
+
+networks:
+  frontend:
+  db_internal:
+    internal: true
+  runner_internal:
+    internal: true

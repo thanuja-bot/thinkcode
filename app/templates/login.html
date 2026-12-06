@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Sign In — ThinkCode{% endblock %}
+{% block content %}
+  <h1>Learn to Debug, Not Just Paste Fixes</h1>
+  <p>ThinkCode diagnoses from real sandbox tracebacks and teaches with Socratic questions — never handing out the corrected line in strict mode.</p>
+
+  {% if error %}
+    <div class="alert-error" role="alert">{{ error }}</div>
+  {% endif %}
+  {% if success %}
+    <div class="alert-success" role="status">{{ success }}</div>
+  {% endif %}
+
+  <div class="grid-2">
+    <section class="card" aria-labelledby="signin-heading">
+      <h2 id="signin-heading">Sign In</h2>
+      <form method="post" action="/login">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button class="btn" type="submit">Sign In</button>
+      </form>
+      <hr style="border-color: var(--border); margin: 1rem 0;" />
+      <p style="font-size: 0.85rem; color: var(--text-muted);">
+        <span class="badge badge-sample">Sample Data</span> Demo accounts (after seeding):<br />
+        Learner: <code>learner@thinkcode.demo</code> / <code>ThinkCodeDemo123!</code><br />
+        Instructor: <code>instructor@thinkcode.demo</code> / <code>ThinkCodeDemo123!</code>
+      </p>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('learner@thinkcode.demo')">Fill Sample Learner</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('instructor@thinkcode.demo')">Fill Sample Instructor</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="register-heading">
+      <h2 id="register-heading">Create Account</h2>
+      <form method="post" action="/register">
+        <div class="field">
+          <label for="reg-name">Display Name</label>
+          <input id="reg-name" name="display_name" type="text" required minlength="2" />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (8+ chars)</label>
+          <input id="reg-password" name="password" type="password" required minlength="8" autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label for="reg-role">Role</label>
+          <select id="reg-role" name="role">
+            <option value="learner">College Student / Learner</option>
+            <option value="instructor">Instructor / Mentor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-level">Skill Level</label>
+          <select id="reg-level" name="level">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+          </select>
+        </div>
+        <button class="btn btn-secondary" type="submit">Create Account</button>
+      </form>
+    </section>
+  </div>
+{% endblock %}
+{% block scripts_extra %}
+<script>
+  function fillDemo(email) {
+    document.getElementById("login-email").value = email;
+    document.getElementById("login-password").value = "ThinkCodeDemo123!";
+  }
+</script>
+{% endblock %}

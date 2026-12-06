@@ -1,0 +1,32 @@
+{
+  "id": "nature",
+  "name": "Nature Trail",
+  "tier": "B",
+  "art_status": "placeholder",
+  "tagline": "Trail markers, seasonal cycles, and forest lookouts",
+  "hero_shape": "leaf",
+  "colors": {
+    "bg": "#0b1914",
+    "surface": "#142b22",
+    "accent": "#22c55e",
+    "accent_secondary": "#38bdf8",
+    "text": "#ecfdf5"
+  },
+  "analogy_map": {
+    "indexing": "numbered wooden trail mileposts (indexing)",
+    "loop": "steps along every marker on a loop trail (loop)",
+    "variable": "a field notebook slot holding one measurement (variable)",
+    "scope": "conditions inside a sheltered grove vs. the whole valley (scope)",
+    "condition": "a trailhead weather sign before crossing a ridge (condition)",
+    "function": "a reusable compass bearing check (function)",
+    "list": "an ordered row of stepping stones across a stream (list)",
+    "string": "letters carved on a wooden signpost (string)"
+  },
+  "concept_skins": {
+    "index": "Trail Mileposts",
+    "loop": "Loop Markers",
+    "variable": "Field Note",
+    "scope": "Forest Grove",
+    "condition": "Trail Sign"
+  }
+}

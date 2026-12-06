@@ -1,0 +1,32 @@
+{
+  "id": "space",
+  "name": "Space Mission",
+  "tier": "B",
+  "art_status": "partial",
+  "tagline": "Launch pads, orbital passes, and telemetry bays",
+  "hero_shape": "rocket",
+  "colors": {
+    "bg": "#060b19",
+    "surface": "#111c36",
+    "accent": "#38bdf8",
+    "accent_secondary": "#c084fc",
+    "text": "#f8fafc"
+  },
+  "analogy_map": {
+    "indexing": "numbered launch pads on the spaceport grid (indexing)",
+    "loop": "telemetry orbits around a planet (loop)",
+    "variable": "a mission telemetry dial (variable)",
+    "scope": "crew cabin airlocks vs. mission-wide telemetry (scope)",
+    "condition": "a launch-readiness go/no-go check (condition)",
+    "function": "a reusable thruster burn sequence (function)",
+    "list": "an ordered manifest of cargo pods (list)",
+    "string": "characters in a radio transmission packet (string)"
+  },
+  "concept_skins": {
+    "index": "Launch Pads",
+    "loop": "Orbital Passes",
+    "variable": "Telemetry Dial",
+    "scope": "Airlock Zone",
+    "condition": "Go/No-Go Light"
+  }
+}

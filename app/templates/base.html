@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}ThinkCode — Socratic Debugging Tutor{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+  <div class="sample-banner" role="status">
+    <strong>Transparency &amp; Sample Data Notice:</strong>
+    Seeded learners, classes, and exercises are clearly labelled <em>Sample Data</em>.
+    {% if demo_mode %}
+      <span class="badge badge-sample">Demo Replay Mode Active</span>
+    {% endif %}
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/dashboard">ThinkCode</a>
+    <nav class="nav-links" aria-label="Primary">
+      {% if user is defined and user %}
+        <a href="/setup">New Debug Session</a>
+        <a href="/profile">Profile</a>
+        {% if user.role in ['instructor', 'admin'] %}
+          <a href="/instructor">Instructor</a>
+        {% endif %}
+        <a href="/settings">Settings</a>
+      {% endif %}
+      <button type="button" id="theme-mode-toggle" class="btn btn-secondary btn-sm" aria-label="Toggle dark or light mode">
+        Light/Dark
+      </button>
+      {% block nav_right %}{% endblock %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("thinkcode_mode") || "dark";
+      document.documentElement.setAttribute("data-theme-mode", saved);
+      var btn = document.getElementById("theme-mode-toggle");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-theme-mode") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme-mode", next);
+          localStorage.setItem("thinkcode_mode", next);
+        });
+      }
+    })();
+  </script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

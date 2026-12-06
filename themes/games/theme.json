@@ -1,0 +1,32 @@
+{
+  "id": "games",
+  "name": "Games",
+  "tier": "A",
+  "art_status": "placeholder",
+  "tagline": "Inventory slots, quest loops, and dungeon checkpoints",
+  "hero_shape": "arcade",
+  "colors": {
+    "bg": "#130f26",
+    "surface": "#231b42",
+    "accent": "#a78bfa",
+    "accent_secondary": "#34d399",
+    "text": "#f5f3ff"
+  },
+  "analogy_map": {
+    "indexing": "numbered inventory backpack slots (indexing)",
+    "loop": "rounds in a wave-based quest (loop)",
+    "variable": "a player HUD counter like HP or coins (variable)",
+    "scope": "items locked inside a dungeon room vs. world inventory (scope)",
+    "condition": "a locked portal checking whether you hold the key (condition)",
+    "function": "a reusable character ability combo (function)",
+    "list": "a hotbar of equipped gear slots (list)",
+    "string": "text inside a quest dialogue scroll (string)"
+  },
+  "concept_skins": {
+    "index": "Inventory Slots",
+    "loop": "Quest Rounds",
+    "variable": "HUD Counter",
+    "scope": "Dungeon Room",
+    "condition": "Portal Gate"
+  }
+}
